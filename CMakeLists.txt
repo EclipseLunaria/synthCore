@@ -65,11 +65,6 @@ set(profileVars
     )
 
 # Profile configurations that require to be the power of 2
-set(powerOf2Vars
-    OSYNTH_COMMAND_QUEUE_SIZE
-    OSYNTH_CACHE_LINE_SIZE
-    )
-
 foreach(profileVar IN LISTS profileVars)
     set(${profileVar} "" CACHE STRING "profile override for ${profileVar}" )
 endforeach()
@@ -79,24 +74,8 @@ foreach(profileVar IN LISTS profileVars)
     set(profileValue "${${profileVar}}")
     if(NOT profileValue STREQUAL "")
 
-        # ensure that the number is a positive integer.
-        if (NOT profileValue MATCHES "^[1-9][0-9]*$")
-            message(FATAL_ERROR "OSynth Core: ${profileVar} must be a positive whole number.")
-        endif()
-
-        # if the variable that must be to the power of 2
-        # check value and throw error if it is not.
-
-        if (profileVar IN_LIST powerOf2Vars)
-            math(EXPR remainder "${profileValue} & (${profileValue} - 1)")
-            if(NOT profileVar EQUAL 0 AND NOT remainder EQUAL 0)
-                message(FATAL_ERROR "OSynth Core: ${profileVar} must be a power of 2, got ${profileValue}")
-            endif()
-        endif()
-
         message(STATUS "OSynth Core: ${profileVar}: ${profileValue}")
         
-        # set the compiler definition for the validated profile value
         # then unset the variable from the cache 
         target_compile_definitions(osynth_core PUBLIC ${profileVar}=${profileValue})
         unset(CACHE{${profileVar}})

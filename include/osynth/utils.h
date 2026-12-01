@@ -81,4 +81,12 @@ namespace OSynth::Utils
         #endif
     }
 
+    constexpr bool is_power_of_two(int value) {
+        return (value & (value - 1)) == 0;
+    }
+
+    constexpr bool is_positive_integer(int value){
+        return value > 0;
+    }
+
 }
