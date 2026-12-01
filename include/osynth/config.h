@@ -60,7 +60,7 @@ namespace OSynth::Core::Config
 
 // create constant variables with the appropriate SynthConfig based on the build profile
 #ifdef OSYNTH_MAX_VOICES
-    inline const int MAX_VOICES = MAX_VOICES;
+    inline const int MAX_VOICES = OSYNTH_MAX_VOICES;
 #else
     inline const int MAX_VOICES = get_build_profile().max_voices;
 #endif
@@ -81,14 +81,14 @@ namespace OSynth::Core::Config
     static_assert(Utils::is_power_of_two(WAVETABLE_LENGTH), "OSYNTH_WAVETABLE_LENGTH is expected to be a power of 2");
 
 #ifdef OSYNTH_OVERSAMPLING_FACTOR
-    inline const int OVERSAMPLING_FACTOR = OVERSAMPLING_FACTOR;
+    inline const int OVERSAMPLING_FACTOR = OSYNTH_OVERSAMPLING_FACTOR;
 #else
     inline const int OVERSAMPLING_FACTOR = get_build_profile().oversampling_factor;
 #endif
     static_assert(Utils::is_positive_integer(OVERSAMPLING_FACTOR), "OSYNTH_OVERSAMPLING FACTOR is expected to be a positive number");
 
 #ifdef OSYNTH_COMMAND_QUEUE_SIZE
-    inline const int COMMAND_QUEUE_SIZE = COMMAND_QUEUE_SIZE;
+    inline const int COMMAND_QUEUE_SIZE = OSYNTH_COMMAND_QUEUE_SIZE;
 #else
     inline const int COMMAND_QUEUE_SIZE = get_build_profile().command_queue_size;
 #endif
