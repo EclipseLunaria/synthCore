@@ -14,8 +14,6 @@ set(availableProfiles
     )
 
 
-
-
 # Setup configuration config values
 
 
@@ -95,19 +93,19 @@ foreach(profileVar IN LISTS profileVars)
                 message(FATAL_ERROR "OSynth Core: ${profileVar} must be a power of 2, got ${profileValue}")
             endif()
         endif()
+
         message(STATUS "OSynth Core: ${profileVar}: ${profileValue}")
+        
+        # set the compiler definition for the validated profile value
+        # then unset the variable from the cache 
         target_compile_definitions(osynth_core PUBLIC ${profileVar}=${profileValue})
+        unset(CACHE{${profileVar}})
+        message(VERBOSE "OSynth Core: ${profileVar} cleared from system cached")
     else()
         message(VERBOSE "OSynth Core: ${profileVar} not provided, using default config value")
     endif()
 endforeach()
 
-
-
-# Add core include directories
-# CACHE LINE OPTIMIZATION
-# If the target uses a cache line of less than 64 bytes
-# such as ARM chips. you may set the cache line size below.
 
 
 # Treat warnings as errors
