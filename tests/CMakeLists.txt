@@ -42,7 +42,6 @@ target_link_libraries(
 include(GoogleTest)
 gtest_discover_tests(testSynthCore)
 
-include(builds/buildParamsTests.cmake)
 
 # Restore Exceptions and RTTI for testing
 # This enables testing to throw exceptions when the library itself cannot.
@@ -54,3 +53,5 @@ if(MSVC)
     # turn off exceptions in the Microsoft Standard Library (STL)
     target_compile_definitions(osynth_core PRIVATE _HAS_EXCEPTIONS=1)
 endif()
+
+add_subdirectory(builds)

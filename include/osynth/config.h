@@ -1,6 +1,8 @@
 #pragma once
 #include <string_view>
 
+#include "osynth/utils.h"
+
 namespace OSynth::Core::Config
 {
 
@@ -56,48 +58,48 @@ namespace OSynth::Core::Config
 
     // Definitions for Configuration constants
 
-#ifdef OSYNTH_VOICE_COUNT
-    const int VOICE_COUNT = OSYNTH_VOICE_COUNT;
-#else
-    const int VOICE_COUNT = get_build_profile().voice_count;
-#endif
-
 // create constant variables with the appropriate SynthConfig based on the build profile
 #ifdef OSYNTH_MAX_VOICES
-    const int MAX_VOICES = MAX_VOICES;
+    inline const int MAX_VOICES = OSYNTH_MAX_VOICES;
 #else
-    const int MAX_VOICES = get_build_profile().max_voices;
+    inline const int MAX_VOICES = get_build_profile().max_voices;
 #endif
+    static_assert(Utils::is_positive_integer(MAX_VOICES), "OSYNTH_MAX_VOICES is expected to be a positive number");
 
 #ifdef OSYNTH_MAX_BLOCK_SIZE
-    const int MAX_BLOCK_SIZE = MAX_BLOCK_SIZE;
+    inline const int MAX_BLOCK_SIZE = OSYNTH_MAX_BLOCK_SIZE;
 #else
-    const int MAX_BLOCK_SIZE = get_build_profile().max_block_size;
+    inline const int MAX_BLOCK_SIZE = get_build_profile().max_block_size;
 #endif
+    static_assert(Utils::is_positive_integer(MAX_BLOCK_SIZE), "MAX_BLOCK_SIZE is expected to be a positive number");
 
 #ifdef OSYNTH_WAVETABLE_LENGTH
-    const int WAVETABLE_LENGTH = WAVETABLE_LENGTH;
+    inline const int WAVETABLE_LENGTH = OSYNTH_WAVETABLE_LENGTH;
 #else
-    const int WAVETABLE_LENGTH = get_build_profile().wavetable_length;
+    inline const int WAVETABLE_LENGTH = get_build_profile().wavetable_length;
 #endif
+    static_assert(Utils::is_power_of_two(WAVETABLE_LENGTH), "OSYNTH_WAVETABLE_LENGTH is expected to be a power of 2");
 
 #ifdef OSYNTH_OVERSAMPLING_FACTOR
-    const int OVERSAMPLING_FACTOR = OVERSAMPLING_FACTOR;
+    inline const int OVERSAMPLING_FACTOR = OSYNTH_OVERSAMPLING_FACTOR;
 #else
-    const int OVERSAMPLING_FACTOR = get_build_profile().oversampling_factor;
+    inline const int OVERSAMPLING_FACTOR = get_build_profile().oversampling_factor;
 #endif
+    static_assert(Utils::is_positive_integer(OVERSAMPLING_FACTOR), "OSYNTH_OVERSAMPLING FACTOR is expected to be a positive number");
 
 #ifdef OSYNTH_COMMAND_QUEUE_SIZE
-    const int COMMAND_QUEUE_SIZE = COMMAND_QUEUE_SIZE;
+    inline const int COMMAND_QUEUE_SIZE = OSYNTH_COMMAND_QUEUE_SIZE;
 #else
-    const int COMMAND_QUEUE_SIZE = get_build_profile().command_queue_size;
+    inline const int COMMAND_QUEUE_SIZE = get_build_profile().command_queue_size;
 #endif
+    static_assert(Utils::is_power_of_two(COMMAND_QUEUE_SIZE), "OSYNTH_COMMAND_QUEUE_SIZE is expected to be a power of 2");
 
 #ifdef OSYNTH_CACHE_LINE_SIZE
-    const int CACHE_LINE_SIZE = OSYNTH_CACHE_LINE_SIZE;
+    inline const int CACHE_LINE_SIZE = OSYNTH_CACHE_LINE_SIZE;
 #else
-    const int CACHE_LINE_SIZE = get_build_profile().cache_line_size;
+    inline const int CACHE_LINE_SIZE = get_build_profile().cache_line_size;
 #endif
+    static_assert(Utils::is_power_of_two(CACHE_LINE_SIZE), "OSYNTH_CACHE_LINE_SIZE is expected to be a power of 2");
 
     // Global Sample Rate functions
     int get_global_sample_rate();
