@@ -1,0 +1,163 @@
+{
+    "version": 3,
+    "cmakeMinimumRequired": {
+        "major": 3,
+        "minor": 21,
+        "patch": 0
+    },
+    "configurePresets": [
+        {
+            "name": "linux",
+            "hidden": true,
+            "generator": "Unix Makefiles"
+        },
+        {
+            "name": "windows-msvc-base",
+            "hidden": true,
+            "generator": "Ninja",
+            "architecture": {
+                "value": "x64",
+                "strategy": "external"
+            },
+            "toolset": {
+                "value": "host=x64",
+                "strategy": "external"
+            },
+            "cacheVariables": {
+                "CMAKE_CXX_COMPILER": "cl",
+                "CMAKE_C_COMPILER": "cl"
+            }
+        },
+        {
+            "name": "windows-clang-base",
+            "hidden": true,
+            "generator": "Ninja",
+            "architecture": {
+                "value": "x64",
+                "strategy": "external"
+            },
+            "toolset": {
+                "value": "host=x64",
+                "strategy": "external"
+            },
+            "cacheVariables": {
+                "CMAKE_CXX_COMPILER": "clang++",
+                "CMAKE_C_COMPILER": "clang"
+            }
+
+        },
+        {
+            "name": "clang",
+            "hidden": true,
+            "cacheVariables": {
+                "CMAKE_CXX_COMPILER": "clang++",
+                "CMAKE_C_COMPILER": "clang"
+            }
+        },
+        {
+            "name": "gcc",
+            "hidden": true,
+            "cacheVariables": {
+                "CMAKE_CXX_COMPILER": "g++",
+                "CMAKE_C_COMPILER": "gcc"
+            }
+        },
+        {
+            "name": "msvc",
+            "hidden": true,
+            "architecture": {
+                "value": "x64",
+                "strategy": "external"
+            },
+            "toolset": {
+                "value": "host=x64",
+                "strategy": "external"
+            },
+            "cacheVariables": {
+                "CMAKE_CXX_COMPILER": "cl",
+                "CMAKE_C_COMPILER": "cl"
+
+            }
+        },
+        {
+            "name": "full",
+            "hidden": true,
+            "cacheVariables": {
+                "OSYNTH_PROFILE": "full"
+            }
+        },
+        {
+            "name": "lite",
+            "hidden": true,
+            "cacheVariables": {
+                "OSYNTH_PROFILE": "lite"
+            }
+        },
+        {
+            "name": "linux-gcc-full",
+            "displayName": "Linux GNU Full Build",
+            "inherits": ["linux", "gcc", "full"],
+            "binaryDir": "build/linux-gcc-full"
+        },
+        {
+            "name": "linux-clang-full",
+            "displayName": "Linux GNU Full Build",
+            "inherits": ["linux", "clang", "full"],
+            "binaryDir": "build/linux-clang-full"
+        },
+        {
+            "name": "linux-gcc-lite",
+            "displayName": "Linux GNU Full Build",
+            "inherits": ["linux", "gcc", "lite"],
+            "binaryDir": "build/linux-gcc-lite"
+        },
+        {
+            "name": "linux-clang-lite",
+            "displayName": "Linux GNU Full Build",
+            "inherits": ["linux", "clang", "lite"],
+            "binaryDir": "build/linux-clang-lite"
+        }
+    ],
+    "buildPresets": [
+        {
+            "name": "linux-gcc-full",
+            "configurePreset": "linux-gcc-full"
+        },
+        {
+            "name": "linux-clang-full",
+            "configurePreset": "linux-clang-full"
+        },
+        {
+            "name": "linux-gcc-lite",
+            "configurePreset": "linux-gcc-lite"
+        },
+        {
+            "name": "linux-clang-lite",
+            "configurePreset": "linux-clang-lite"
+        }
+    ],
+    "testPresets": [
+        {
+            "name": "linux-gcc-full",
+            "displayName": "Linux GCC Full Test",
+            "configurePreset": "linux-gcc-full"
+        },
+        {
+            "name": "linux-clang-full",
+            "displayName": "Linux Clang Full Test",
+            "configurePreset": "linux-clang-full"
+        },
+        {
+            "name": "linux-gcc-lite",
+            "displayName": "Linux GCC Lite Test",
+            "configurePreset": "linux-clang-full"
+        },
+        {
+            "name": "linux-clang-lite",
+            "displayName": "Linux Clang Lite Test",
+            "configurePreset": "linux-clang-full"
+        }
+
+
+    ]
+}
