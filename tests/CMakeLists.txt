@@ -46,7 +46,7 @@ gtest_discover_tests(testSynthCore)
 
 # Restore Exceptions and RTTI for testing
 # This enables testing to throw exceptions when the library itself cannot.
-if(MSVC)
+#[[if(MSVC)
     target_compile_options(osynth_core PRIVATE
         /EH # Disable Exceptions
         /GR    # Disable RTTI
@@ -54,5 +54,5 @@ if(MSVC)
     # turn off exceptions in the Microsoft Standard Library (STL)
     target_compile_definitions(osynth_core PRIVATE _HAS_EXCEPTIONS=1)
 endif()
-
+]]
 add_subdirectory(builds)
