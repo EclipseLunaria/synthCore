@@ -10,6 +10,7 @@ jobs:
         os: [ubuntu-latest, windows-latest]
         profile: [lite, full]
         compiler: [gcc, clang, msvc]
+        config: [Debug, Release]
         include:
           - os: windows-latest
             platform: windows
@@ -32,7 +33,7 @@ jobs:
         run: cmake --preset ${{ matrix.platform }}-${{ matrix.compiler }}-${{ matrix.profile }}
 
       - name: Build CMake
-        run: cmake --build --preset ${{ matrix.platform }}-${{ matrix.compiler }}-${{ matrix.profile }} 
+        run: cmake --build --preset ${{ matrix.platform }}-${{ matrix.compiler }}-${{ matrix.profile }} -C ${{ matrix.config }}
       
       - name: Run CTest
-        run: ctest --preset ${{ matrix.platform }}-${{ matrix.compiler }}-${{ matrix.profile }} --output-on-failure
+        run: ctest --preset ${{ matrix.platform }}-${{ matrix.compiler }}-${{ matrix.profile }} --output-on-failure -C ${{ matrix.config }}
