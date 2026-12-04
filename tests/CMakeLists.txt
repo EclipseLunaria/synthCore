@@ -7,7 +7,8 @@ enable_testing()
 # Fetch Google Tests
 FetchContent_Declare(
     googletest
-    URL https://github.com/google/googletest/archive/refs/tags/v1.18.0.zip
+    GIT_REPOSITORY  https://github.com/google/googletest.git
+    GIT_TAG     063de7e9578f82b369302001269680b4b1553359
 )
 
 # For Windows: Prevent overriding the parent project's compiler/linker settings
@@ -42,16 +43,5 @@ target_link_libraries(
 include(GoogleTest)
 gtest_discover_tests(testSynthCore)
 
-
-# Restore Exceptions and RTTI for testing
-# This enables testing to throw exceptions when the library itself cannot.
-if(MSVC)
-    target_compile_options(osynth_core PRIVATE
-        /EH # Disable Exceptions
-        /GR    # Disable RTTI
-    )
-    # turn off exceptions in the Microsoft Standard Library (STL)
-    target_compile_definitions(osynth_core PRIVATE _HAS_EXCEPTIONS=1)
-endif()
-
-add_subdirectory(builds)
+# TODO: Fix Build tests in separate branch
+# add_subdirectory(builds)

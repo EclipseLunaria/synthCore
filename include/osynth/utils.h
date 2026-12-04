@@ -73,20 +73,23 @@ namespace OSynth::Utils
         return base * powf(2, transpose / 12.0f);
     }
 
-    inline void string_copy(char * dest, const char * src, size_t n){
-        #ifdef _MSC_VER
-        strncpy_s(dest, src, n);
-        #else
+    inline void string_copy(char *dest, const char *src, size_t n)
+    {
+#ifdef _MSC_VER
+        strncpy_s(dest, n, src, n);
+#else
         strncpy(dest, src, n);
-        #endif
+#endif
     }
 
-    constexpr bool is_power_of_two(int value) {
-        return (value & (value - 1)) == 0;
-    }
-
-    constexpr bool is_positive_integer(int value){
+    constexpr bool is_positive_integer(int value)
+    {
         return value > 0;
+    }
+
+    constexpr bool is_power_of_two(int value)
+    {
+        return is_positive_integer(value) && ((value & (value - 1)) == 0);
     }
 
 }
