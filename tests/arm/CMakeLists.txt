@@ -8,7 +8,7 @@ add_test(
     NAME CheckArmBuildBudgets
     COMMAND ${CMAKE_COMMAND}
         -DOSYNTH_PROFILE="lite"
-        -DPROBE_TEST_PATH=${CMAKE_CURRENT_SOURCE_DIR}/tests/arm/test_budget.py
+        -DPROBE_TEST_PATH=${CMAKE_CURRENT_SOURCE_DIR}/probe/test_budget.py
         -P ${CMAKE_CURRENT_SOURCE_DIR}/CheckArmBuildBudgets.cmake
         WORKING_DIRECTORY ${CMAKE_SOURCE_DIR}
 
