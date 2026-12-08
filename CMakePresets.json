@@ -1,0 +1,281 @@
+{
+    "version": 3,
+    "cmakeMinimumRequired": {
+        "major": 3,
+        "minor": 21,
+        "patch": 0
+    },
+    "configurePresets": [
+        {
+            "name": "linux",
+            "hidden": true,
+            "generator": "Unix Makefiles"
+        },
+        {
+            "name": "windows",
+            "hidden": true,
+            "generator": "Visual Studio 18 2026"
+        },
+        {
+            "name": "clang",
+            "hidden": true,
+            "cacheVariables": {
+                "CMAKE_CXX_COMPILER": "clang++",
+                "CMAKE_C_COMPILER": "clang"
+            }
+        },
+        {
+            "name": "gcc",
+            "hidden": true,
+            "cacheVariables": {
+                "CMAKE_CXX_COMPILER": "g++",
+                "CMAKE_C_COMPILER": "gcc"
+            }
+        },
+        {
+            "name": "msvc",
+            "hidden": true,
+            "architecture": {
+                "value": "x64",
+                "strategy": "external"
+            },
+            "toolset": {
+                "value": "host=x64",
+                "strategy": "external"
+            },
+            "cacheVariables": {
+                "CMAKE_CXX_COMPILER": "cl.exe",
+                "CMAKE_C_COMPILER": "cl.exe"
+            }
+        },
+        {
+            "name": "full",
+            "hidden": true,
+            "cacheVariables": {
+                "OSYNTH_PROFILE": "full"
+            }
+        },
+        {
+            "name": "lite",
+            "hidden": true,
+            "cacheVariables": {
+                "OSYNTH_PROFILE": "lite"
+            }
+        },
+        {
+            "name": "linux-gcc-full",
+            "displayName": "Linux GNU Full Config",
+            "inherits": [
+                "linux",
+                "gcc",
+                "full"
+            ],
+            "binaryDir": "build/linux-gcc-full"
+        },
+        {
+            "name": "linux-clang-full",
+            "displayName": "Linux Clang Full Config",
+            "inherits": [
+                "linux",
+                "clang",
+                "full"
+            ],
+            "binaryDir": "build/linux-clang-full"
+        },
+        {
+            "name": "linux-gcc-lite",
+            "displayName": "Linux GCC Lite Config",
+            "inherits": [
+                "linux",
+                "gcc",
+                "lite"
+            ],
+            "binaryDir": "build/linux-gcc-lite"
+        },
+        {
+            "name": "linux-clang-lite",
+            "displayName": "Linux Clang Lite Config",
+            "inherits": [
+                "linux",
+                "clang",
+                "lite"
+            ],
+            "binaryDir": "build/linux-clang-lite"
+        },
+        {
+            "name": "windows-gcc-full",
+            "displayName": "Windows GCC Full Config",
+            "inherits": [
+                "windows",
+                "gcc",
+                "full"
+            ],
+            "binaryDir": "build/windows-gcc-full"
+        },
+        {
+            "name": "windows-clang-full",
+            "displayName": "Windows Clang Full Config",
+            "inherits": [
+                "windows",
+                "clang",
+                "full"
+            ],
+            "binaryDir": "build/windows-clang-full"
+        },
+        {
+            "name": "windows-gcc-lite",
+            "displayName": "Windows GCC Lite Config",
+            "inherits": [
+                "windows",
+                "gcc",
+                "lite"
+            ],
+            "binaryDir": "build/windows-gcc-lite"
+        },
+        {
+            "name": "windows-clang-lite",
+            "displayName": "Windows Clang Lite Config",
+            "inherits": [
+                "windows",
+                "clang",
+                "lite"
+            ],
+            "binaryDir": "build/windows-clang-lite"
+        },
+        {
+            "name": "windows-msvc-full",
+            "displayName": "Windows MSVC Full Config",
+            "inherits": [
+                "windows",
+                "msvc",
+                "full"
+            ],
+            "binaryDir": "build/windows-msvc-full"
+        },
+        {
+            "name": "windows-msvc-lite",
+            "displayName": "Windows MSVC lite Config",
+            "inherits": [
+                "windows",
+                "msvc",
+                "lite"
+            ],
+            "binaryDir": "build/windows-msvc-lite"
+        },
+        {
+            "name": "arm-binary-probe-ci",
+            "displayName": "Arm DSP Probe",
+            "inherits": [
+                "linux"
+            ],
+            "cacheVariables": {
+                "OSYNTH_PROFILE": "lite"
+            },
+            "toolchainFile": "${sourceDir}/cmake/toolchains/arm-m4.cmake",
+            "binaryDir": "build/ci/arm-binary-probe"
+        }
+    ],
+    "buildPresets": [
+        {
+            "name": "linux-gcc-full",
+            "configurePreset": "linux-gcc-full"
+        },
+        {
+            "name": "linux-clang-full",
+            "configurePreset": "linux-clang-full"
+        },
+        {
+            "name": "linux-gcc-lite",
+            "configurePreset": "linux-gcc-lite"
+        },
+        {
+            "name": "linux-clang-lite",
+            "configurePreset": "linux-clang-lite"
+        },
+        {
+            "name": "windows-gcc-full",
+            "configurePreset": "windows-gcc-full"
+        },
+        {
+            "name": "windows-clang-full",
+            "configurePreset": "windows-clang-full"
+        },
+        {
+            "name": "windows-gcc-lite",
+            "configurePreset": "windows-gcc-lite"
+        },
+        {
+            "name": "windows-clang-lite",
+            "configurePreset": "windows-clang-lite"
+        },
+        {
+            "name": "windows-msvc-full",
+            "configurePreset": "windows-msvc-full"
+        },
+        {
+            "name": "windows-msvc-lite",
+            "configurePreset": "windows-msvc-lite"
+        },
+        {  
+            "name": "arm-binary-probe-ci",
+            "configurePreset": "arm-binary-probe-ci"
+        }
+    ],
+    "testPresets": [
+        {
+            "name": "linux-gcc-full",
+            "displayName": "Linux GCC Full Test",
+            "configurePreset": "linux-gcc-full"
+        },
+        {
+            "name": "linux-clang-full",
+            "displayName": "Linux Clang Full Test",
+            "configurePreset": "linux-clang-full"
+        },
+        {
+            "name": "linux-gcc-lite",
+            "displayName": "Linux GCC Lite Test",
+            "configurePreset": "linux-gcc-lite"
+        },
+        {
+            "name": "linux-clang-lite",
+            "displayName": "Linux Clang Lite Test",
+            "configurePreset": "linux-clang-lite"
+        },
+        {
+            "name": "windows-gcc-full",
+            "displayName": "Windows GCC Full Test",
+            "configurePreset": "windows-gcc-full"
+        },
+        {
+            "name": "windows-clang-full",
+            "displayName": "Windows Clang Full Test",
+            "configurePreset": "windows-clang-full"
+        },
+        {
+            "name": "windows-gcc-lite",
+            "displayName": "Windows GCC Lite Test",
+            "configurePreset": "windows-gcc-lite"
+        },
+        {
+            "name": "windows-clang-lite",
+            "displayName": "Windows Clang Lite Test",
+            "configurePreset": "windows-clang-lite"
+        },
+        {
+            "name": "windows-msvc-full",
+            "displayName": "Windows MSVC Full Test",
+            "configurePreset": "windows-msvc-full"
+        },
+        {
+            "name": "windows-msvc-lite",
+            "displayName": "Windows MSVC Lite Test",
+            "configurePreset": "windows-msvc-lite"
+        },
+        {  
+            "name": "arm-binary-probe-ci",
+            "displayName": "Arm Binary Probe CI",
+            "configurePreset": "arm-binary-probe-ci"
+        }
+    ]
+}

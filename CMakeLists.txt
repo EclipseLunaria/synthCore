@@ -13,7 +13,6 @@ set(availableProfiles
     lite 
     )
 
-
 # Setup configuration config values
 
 
@@ -135,6 +134,6 @@ if(PROJECT_IS_TOP_LEVEL)
     if(NOT CMAKE_CROSSCOMPILING)
         add_subdirectory(tests)    
     else()
-        add_subdirectory(probe)
+        add_subdirectory(tests/arm)
     endif()
 endif()

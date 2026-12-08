@@ -53,7 +53,7 @@ message(STATUS "Object generation flags: ${OBJECT_GEN_FLAGS}")
 # -Wl, --gc-sections    Perform the dead code elimination.
 # --specs=nano.specs    Link with newlib-nano.
 # --specs=nosys.specs   No syscalls, provide empty implementations for the POSIX system calls.
-set(CMAKE_EXE_LINKER_FLAGS_INIT "${MCU_FLAGS} -Wl,--gc-sections --specs=nano.specs --specs=nosys.specs -mthumb -mabi=aapcs -Wl,-Map=${CMAKE_PROJECT_NAME}.map" CACHE INTERNAL "Linker options")
+set(CMAKE_EXE_LINKER_FLAGS_INIT "${MCU_FLAGS} -Wl,--gc-sections --specs=nano.specs --specs=nosys.specs -mthumb -mabi=aapcs" CACHE INTERNAL "Linker options")
 message(STATUS "Linker flags: ${CMAKE_EXE_LINKER_FLAGS_INIT}")
 
 # Options for DEBUG build
