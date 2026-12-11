@@ -44,9 +44,30 @@ set(coreSources
     src/voice.cpp
 ) 
 # create library target and alias
-add_library(osynth_core STATIC ${coreSources})
+add_library(osynth_core STATIC)
 add_library(OSynth::Core ALIAS osynth_core)
 
+target_sources(osynth_core 
+    PRIVATE 
+        ${coreSources}
+    PUBLIC
+        FILE_SET HEADERS
+        BASE_DIRS ${CMAKE_CURRENT_SOURCE_DIR}/include
+        FILES
+            include/osynth/platform.h
+            include/osynth/config.h
+            include/osynth/engine.h
+            include/osynth/gain.h
+            include/osynth/oscillator.h
+            include/osynth/oscillatorCore.h
+            include/osynth/parameter.h
+            include/osynth/smoothableFloat.h
+            include/osynth/synthNode.h
+            include/osynth/voice.h
+)
+
+# Get one compile per header.
+set_property(TARGET osynth_core PROPERTY VERIFY_INTERFACE_HEADER_SETS ON)
 # enforce c++ 20 standard for consuming projects
 target_compile_features(osynth_core PUBLIC cxx_std_20)
 
