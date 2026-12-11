@@ -1,5 +1,4 @@
 #include "osynth/config.h"
-
 namespace
 {
     int GLOBAL_SAMPLE_RATE = 44100;
