@@ -5,7 +5,6 @@ jobs:
   build-and-test:
     runs_on: ${{ matrix.os }}
     strategy:
-      fail-fast: false
       matrix:
         os: [ubuntu-latest, windows-latest]
         profile: [lite, full]
@@ -30,3 +29,30 @@ jobs:
       
       - name: Run CTest
         run: ctest --presets ${{ matrix.platform }}-${{ matrix.compiler }}-${{ matrix.profile }} --output-on-failure
+
+arm-binary-size-test:
+    runs-on: ${{ ubuntu-latest }}
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+
+      - name: Install arm-none-eabi
+        run: |
+          sudo apt-get update
+          sudo apt-get install gcc-arm-none-eabi gdb-multiarch
+        
+      - name: Check arm-none-eabi version
+        run: arm-none-eabi --version
+
+      - name: Configure CMake
+        run: cmake --preset arm-binary-probe-ci
+
+      - name: Build CMake
+        run: cmake --build --preset arm-binary-probe-ci
+
+      - name: Run Arm Tests
+        run: ctest --preset arm-binary-probe-ci

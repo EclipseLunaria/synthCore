@@ -13,7 +13,6 @@ set(availableProfiles
     lite 
     )
 
-
 # Setup configuration config values
 
 
@@ -45,9 +44,29 @@ set(coreSources
     src/voice.cpp
 ) 
 # create library target and alias
-add_library(osynth_core STATIC ${coreSources})
+add_library(osynth_core STATIC)
 add_library(OSynth::Core ALIAS osynth_core)
 
+target_sources(osynth_core 
+    PRIVATE 
+        ${coreSources}
+    PUBLIC
+        FILE_SET HEADERS
+        BASE_DIRS ${CMAKE_CURRENT_SOURCE_DIR}/include
+        FILES
+            include/osynth/config.h
+            include/osynth/engine.h
+            include/osynth/gain.h
+            include/osynth/oscillator.h
+            include/osynth/oscillatorCore.h
+            include/osynth/parameter.h
+            include/osynth/smoothableFloat.h
+            include/osynth/synthNode.h
+            include/osynth/voice.h
+)
+
+# Get one compile per header.
+set_property(TARGET osynth_core PROPERTY VERIFY_INTERFACE_HEADER_SETS ON)
 # enforce c++ 20 standard for consuming projects
 target_compile_features(osynth_core PUBLIC cxx_std_20)
 
@@ -129,7 +148,12 @@ if(CMAKE_GENERATOR MATCHES "Xcode")
     )
 endif()
 
-if(PROJECT_IS_TOP_LEVEL AND NOT CMAKE_CROSSCOMPILING)
+if(PROJECT_IS_TOP_LEVEL)
     enable_testing()
-    add_subdirectory(tests)
+    
+    if(NOT CMAKE_CROSSCOMPILING)
+        add_subdirectory(tests)    
+    else()
+        add_subdirectory(tests/arm)
+    endif()
 endif()

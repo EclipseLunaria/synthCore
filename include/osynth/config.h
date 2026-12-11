@@ -25,11 +25,7 @@ namespace OSynth::Core::Config
 
     constexpr SynthConfig get_build_profile()
     {
-#ifndef OSYNTH_BUILD_PROFILE
-#define OSYNTH_BUILD_PROFILE "full"
-#endif
-
-        constexpr std::string_view build_profile = OSYNTH_BUILD_PROFILE;
+        constexpr std::string_view build_profile = OSYNTH_PROFILE;
         if constexpr (build_profile == "lite")
         {
             return {

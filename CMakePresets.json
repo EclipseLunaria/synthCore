@@ -161,6 +161,18 @@
                 "lite"
             ],
             "binaryDir": "build/windows-msvc-lite"
+        },
+        {
+            "name": "arm-binary-probe-ci",
+            "displayName": "Arm DSP Probe",
+            "inherits": [
+                "linux"
+            ],
+            "cacheVariables": {
+                "OSYNTH_PROFILE": "lite"
+            },
+            "toolchainFile": "${sourceDir}/cmake/toolchains/arm-m4.cmake",
+            "binaryDir": "build/ci/arm-binary-probe"
         }
     ],
     "buildPresets": [
@@ -203,6 +215,10 @@
         {
             "name": "windows-msvc-lite",
             "configurePreset": "windows-msvc-lite"
+        },
+        {  
+            "name": "arm-binary-probe-ci",
+            "configurePreset": "arm-binary-probe-ci"
         }
     ],
     "testPresets": [
@@ -255,6 +271,11 @@
             "name": "windows-msvc-lite",
             "displayName": "Windows MSVC Lite Test",
             "configurePreset": "windows-msvc-lite"
+        },
+        {  
+            "name": "arm-binary-probe-ci",
+            "displayName": "Arm Binary Probe CI",
+            "configurePreset": "arm-binary-probe-ci"
         }
     ]
 }
