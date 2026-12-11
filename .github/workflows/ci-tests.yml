@@ -34,7 +34,7 @@ jobs:
         run: cmake --build --preset ${{ matrix.platform }}-${{ matrix.compiler }}-${{ matrix.profile }} -C ${{ matrix.config }}
       
       - name: Run CTest
-        run: ctest --presets ${{ matrix.platform }}-${{ matrix.compiler }}-${{ matrix.profile }} --output-on-failure
+        run: ctest --preset ${{ matrix.platform }}-${{ matrix.compiler }}-${{ matrix.profile }} --output-on-failure
 
   arm-binary-size-test:
     runs-on: ubuntu-latest
