@@ -54,7 +54,6 @@ target_sources(osynth_core
         FILE_SET HEADERS
         BASE_DIRS ${CMAKE_CURRENT_SOURCE_DIR}/include
         FILES
-            include/osynth/platform.h
             include/osynth/config.h
             include/osynth/engine.h
             include/osynth/gain.h
