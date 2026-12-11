@@ -56,4 +56,3 @@ arm-binary-size-test:
 
       - name: Run Arm Tests
         run: ctest --preset arm-binary-probe-ci
-        run: ctest --preset ${{ matrix.platform }}-${{ matrix.compiler }}-${{ matrix.profile }} --output-on-failure -C Debug
