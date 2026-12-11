@@ -1,0 +1,32 @@
+name: "Build Test Matrix"
+on: [push, pull_request]
+
+jobs:
+  build-and-test:
+    runs_on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        profile: [lite, full]
+        compiler: [gcc, clang, msvc]
+        include:
+          - os: windows-latest
+            platform: windows
+          - os: ubuntu-latest
+            platform: linux
+        exclude:
+          - os: ubuntu-latest
+            compiler: msvc 
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Configure CMake
+        run: cmake --presets ${{ matrix.platform }}-${{ matrix.}}-${{ matrix-profile }}
+
+      - name: Build CMake
+        run: cmake --build --presets ${{ matrix.platform }}-${{ matrix.compiler }}-${{ matrix.profile }} 
+      
+      - name: Run CTest
+        run: ctest --presets ${{ matrix.platform }}-${{ matrix.compiler }}-${{ matrix.profile }} --output-on-failure
