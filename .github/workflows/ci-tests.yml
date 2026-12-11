@@ -37,7 +37,7 @@ jobs:
         run: ctest --presets ${{ matrix.platform }}-${{ matrix.compiler }}-${{ matrix.profile }} --output-on-failure
 
   arm-binary-size-test:
-    runs-on: ${{ ubuntu-latest }}
+    runs-on: ubuntu-latest
 
     steps:
       - name: Checkout code
