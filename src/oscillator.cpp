@@ -149,7 +149,7 @@ float Oscillator::calculateWaveform(float phase, WaveShapes shape, float pulse_w
         return 2 * phase - 1;
 
     case WaveShapes::Triangle:
-        return phase < .5
+        return phase < 0.5f
                    ? 4 * phase - 1
                    : 3 - 4 * phase;
 
