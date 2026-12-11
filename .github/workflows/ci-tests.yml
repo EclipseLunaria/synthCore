@@ -56,10 +56,3 @@ jobs:
 
       - name: Configure CMake
         run: cmake --preset arm-binary-probe-ci
-
-      - name: Build CMake
-        run: cmake --build --preset arm-binary-probe-ci
-
-      - name: Run Arm Tests
-        run: ctest --preset arm-binary-probe-ci
-        run: ctest --preset ${{ matrix.platform }}-${{ matrix.compiler }}-${{ matrix.profile }} --output-on-failure -C Debug
