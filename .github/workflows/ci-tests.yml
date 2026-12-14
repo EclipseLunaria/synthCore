@@ -49,8 +49,8 @@ jobs:
       - name: Install Arm GNU Toolchain
         uses: carlosperate/arm-none-eabi-gcc-action@v1
         
-      - name: Check arm-none-eabi version
-        run: arm-none-eabi --version
+      - name: Verify Installation
+        run: arm-none-eabi-gcc --version
 
       - name: Configure CMake
         run: cmake --preset arm-binary-probe-ci
