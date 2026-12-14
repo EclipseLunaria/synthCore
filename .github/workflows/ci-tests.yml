@@ -31,7 +31,7 @@ jobs:
         run: cmake --preset ${{ matrix.platform }}-${{ matrix.compiler }}-${{ matrix.profile }}
 
       - name: Build CMake
-        run: cmake --build --preset ${{ matrix.platform }}-${{ matrix.compiler }}-${{ matrix.profile }} -C ${{ matrix.config }}
+        run: cmake --build --preset ${{ matrix.platform }}-${{ matrix.compiler }}-${{ matrix.profile }}
       
       - name: Run CTest
         run: ctest --preset ${{ matrix.platform }}-${{ matrix.compiler }}-${{ matrix.profile }} --output-on-failure
