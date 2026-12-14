@@ -47,7 +47,7 @@ jobs:
         uses: actions/setup-python@v5
       
       - name: Install Arm GNU Toolchain
-        uses: carlosperate/arm-none-eabi=gcc-action@v1
+        uses: carlosperate/arm-none-eabi-gcc-action@v1
         
       - name: Check arm-none-eabi version
         run: arm-none-eabi --version
