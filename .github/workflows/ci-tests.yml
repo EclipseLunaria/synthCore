@@ -48,6 +48,8 @@ jobs:
       
       - name: Install Arm GNU Toolchain
         uses: carlosperate/arm-none-eabi-gcc-action@v1
+        with:
+          release: 15.3.Rel2
         
       - name: Verify Installation
         run: arm-none-eabi-gcc --version

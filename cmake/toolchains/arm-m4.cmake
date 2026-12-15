@@ -46,7 +46,7 @@ message(STATUS "MCU_FLAGS: ${MCU_FLAGS}")
 set(OBJECT_GEN_FLAGS "${MCU_FLAGS} -O0 -mthumb -fno-builtin -Wextra -ffunction-sections -fdata-sections -fomit-frame-pointer -mabi=aapcs")
 
 set(CMAKE_C_FLAGS_INIT   "${OBJECT_GEN_FLAGS}" CACHE INTERNAL "C Compiler options")
-set(CMAKE_CXX_FLAGS_INIT "${OBJECT_GEN_FLAGS} -std=c++20 " CACHE INTERNAL "C++ Compiler options")
+set(CMAKE_CXX_FLAGS_INIT "${OBJECT_GEN_FLAGS} -D_GLIBCXX_NO_ASSERTIONS -std=c++20 " CACHE INTERNAL "C++ Compiler options")
 set(CMAKE_ASM_FLAGS_INIT "${OBJECT_GEN_FLAGS} -x assembler-with-cpp " CACHE INTERNAL "ASM Compiler options")
 message(STATUS "Object generation flags: ${OBJECT_GEN_FLAGS}")
 

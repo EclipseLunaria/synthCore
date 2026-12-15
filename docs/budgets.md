@@ -10,7 +10,7 @@ The lite profile's size probe must fit the budgets below. The ARM CI job fails w
 | data | 96 | 120 
 | bss | 516 | 645
 
-Measured on **2026-12-05** at commit <short hash>, with arm-none-eabi-gcc <version> and the <preset name> preset. The STM32F446RE has 512 KB of flash and 128 KB of RAM.
+Measured on **2026-12-05** at commit <short hash>, with arm-none-eabi-gcc   10.3.Rel2 and the arm-binary-probe-ci preset. The STM32F446RE has 512 KB of flash and 128 KB of RAM.
 
 ## How it is measured
 
