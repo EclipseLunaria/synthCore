@@ -37,11 +37,9 @@ set(coreSources
     src/engine.cpp
     src/gain.cpp
     src/oscillator.cpp
-    src/oscillatorCore.cpp
     src/parameter.cpp
     src/smoothableFloat.cpp
     src/synthNode.cpp
-    src/voice.cpp
 ) 
 # create library target and alias
 add_library(osynth_core STATIC)
@@ -58,11 +56,9 @@ target_sources(osynth_core
             include/osynth/engine.h
             include/osynth/gain.h
             include/osynth/oscillator.h
-            include/osynth/oscillatorCore.h
             include/osynth/parameter.h
             include/osynth/smoothableFloat.h
             include/osynth/synthNode.h
-            include/osynth/voice.h
 )
 
 # Get one compile per header.
