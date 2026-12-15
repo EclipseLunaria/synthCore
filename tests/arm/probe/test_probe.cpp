@@ -14,8 +14,8 @@ int main()
     volatile float * volatileBuffer = engine.getBuffer();
     while (true)
     {
+        engine.renderBuffer(OSynth::Core::Config::MAX_BLOCK_SIZE);
         volatileBuffer = engine.getBuffer();
     }
 
-    return 0;
 }

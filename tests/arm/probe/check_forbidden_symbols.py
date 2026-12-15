@@ -57,8 +57,8 @@ NM_EXECUTABLE = "arm-none-eabi-nm" if args.arm else "nm"
 print(f"BINARY_PATH: {BINARY_PATH}")
 print(f"NM_EXECUTABLE: {NM_EXECUTABLE}")
 
-def read_binary_symbols():
-    output = subprocess.run([NM_EXECUTABLE, BINARY_PATH, "--format=just-symbols", "-C"], capture_output=True, text=True, )
+def read_binary_symbols(only_symbols: bool = True):
+    output = subprocess.run([NM_EXECUTABLE, BINARY_PATH, "--format=just-symbols" if only_symbols else "", "-C"], capture_output=True, text=True, )
     return set([x.strip() for x in output.stdout.split('\n')])
 
 def main():
@@ -82,6 +82,7 @@ def main():
         print(f"Test Failure: Found {forbidden_symbol_count} forbidden symbols")
         for s in forbidden_symbol_found:
             print(s)
+        print(read_binary_symbols(False))
     else:
         print("Test Passed: No forbidden symbols found.")
     exit(forbidden_symbol_count)
