@@ -56,4 +56,4 @@ jobs:
         run: cmake --preset arm-binary-probe-ci
       
       - name: Run CTest
-        run: ctest --preset arm-binary-probe-ci
+        run: ctest --preset arm-binary-probe-ci --output-on-failure
