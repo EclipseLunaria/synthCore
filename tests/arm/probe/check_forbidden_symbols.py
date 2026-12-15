@@ -82,7 +82,7 @@ def main():
         print(f"Test Failure: Found {forbidden_symbol_count} forbidden symbols")
         for s in forbidden_symbol_found:
             print(s)
-        print(read_binary_symbols(False))
+        pprint(read_binary_symbols(False), indent=4)
     else:
         print("Test Passed: No forbidden symbols found.")
     exit(forbidden_symbol_count)
