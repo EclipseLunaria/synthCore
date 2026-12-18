@@ -1,7 +1,6 @@
 #pragma once
 
 #include "osynth/synthNode.h"
-#include "osynth/voice.h"
 
 #include "osynth/structures/SPSCQueue.h"
 #include "osynth/config.h"

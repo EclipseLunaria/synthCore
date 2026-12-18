@@ -4,7 +4,6 @@
 #include "osynth/engine.h"
 #include "osynth/gain.h"
 #include "osynth/oscillator.h"
-#include "osynth/oscillatorCore.h"
 #include "osynth/parameter.h"
 #include "osynth/smoothableFloat.h"
 #include "osynth/synthNode.h"
@@ -27,9 +26,6 @@ TEST(LinkerTests, TestAllPublicClassesLinkage)
     osc.setCents(3);
     osc.setFrequency(440);
 
-    auto osc_core = OscillatorCore(440);
-    osc_core.getParent();
-    osc_core.initialize();
 
     auto parameter = Parameter("param", .5f, nullptr);
     ASSERT_EQ(parameter.getName(), "param");
@@ -41,6 +37,4 @@ TEST(LinkerTests, TestAllPublicClassesLinkage)
     synthNode.initialize();
     synthNode.getParent();
 
-    auto voice = SynthVoice();
-    voice.initialize();
 }
