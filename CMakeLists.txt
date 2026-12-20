@@ -59,7 +59,7 @@ target_sources(osynth_core
             include/osynth/parameter.h
             include/osynth/smoothableFloat.h
             include/osynth/synthNode.h
-)
+        )
 
 # Get one compile per header.
 set_property(TARGET osynth_core PROPERTY VERIFY_INTERFACE_HEADER_SETS ON)

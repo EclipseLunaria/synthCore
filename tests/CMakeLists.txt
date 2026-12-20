@@ -29,9 +29,23 @@ set(synthTestSources
 
     structures/SPSCQueueTests.cpp
     structures/HistoryQueueTests.cpp
-    )
-add_executable(testSynthCore ${synthTestSources})
 
+    utils/FrequencyEstimatorTests.cpp
+    utils/SignalMetricTests.cpp
+    )
+add_executable(testSynthCore )#${synthTestSources})
+
+target_sources(testSynthCore
+    PRIVATE
+        ${synthTestSources}
+        #osc/WaveformCharacterTests.cpp
+    PUBLIC
+        FILE_SET HEADERS
+        BASE_DIRS ${CMAKE_CURRENT_SOURCE_DIR}/include
+        FILES
+            include/FrequencyEstimator.h
+            include/SignalMetrics.h
+)
 target_link_libraries(
     testSynthCore
     PRIVATE
