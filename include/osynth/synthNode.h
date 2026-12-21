@@ -6,9 +6,11 @@ namespace OSynth::Core
     class SynthNode
     {
         SynthNode *m_parent = nullptr;
+        int m_sample_rate = 0;
 
     public:
         SynthNode(SynthNode *parent = nullptr);
+        SynthNode(int sample_rate, SynthNode *parent = nullptr);
         /// @brief Gets the parent node of the synth node.
         /// @return parent synth node.
         SynthNode *getParent();
