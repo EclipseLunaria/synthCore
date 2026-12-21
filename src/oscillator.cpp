@@ -122,7 +122,7 @@ void Oscillator::reset()
 // Translation unit constants
 namespace
 {
-    const float TWO_PI = std::numbers::pi_v<float>;
+    const float TWO_PI = std::numbers::pi_v<float> * 2;
 }
 
 /*
