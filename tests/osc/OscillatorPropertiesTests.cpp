@@ -4,11 +4,11 @@
 #include "osynth/oscillator.h"
 using namespace OSynth::Core;
 
+static const int n_samples = 48000;
 TEST(TestOscillatorProperties, TestSemitoneTransoposeByOneOctave){
     // Inputs
     const float base_freq = 400;
     const float shifted_freq = 800;
-    const int n_samples = 48000;
 
     // Expected values
     float buf1[n_samples];
@@ -35,7 +35,6 @@ TEST(TestOscillatorProperties, TestSemitoneTransoposeBy100Cents){
     // Inputs
     const float base_freq = 400;
     const float shifted_freq = 800;
-    const int n_samples = 48000;
 
     // Expected values
     float buf1[n_samples];

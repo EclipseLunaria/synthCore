@@ -27,10 +27,9 @@ TEST(OscillatorTest, testRenderSampleWithSemitones)
     ASSERT_NE(sample, 0);
 }
 
-
+static const int sample_rate = 44100;
 TEST(OscillatorTest, TestConsistentFrequency){
     // Render constant frequency over one second and check if the measured frequency is one percent
-    const int sample_rate = 44100;
     const float freq = 1000;
 
     int buf_size = sample_rate;
