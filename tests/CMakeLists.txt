@@ -32,13 +32,14 @@ set(synthTestSources
 
     utils/FrequencyEstimatorTests.cpp
     utils/SignalMetricTests.cpp
+    
+    osc/WaveformCharacterTests.cpp
     )
 add_executable(testSynthCore )#${synthTestSources})
 
 target_sources(testSynthCore
     PRIVATE
         ${synthTestSources}
-        #osc/WaveformCharacterTests.cpp
     PUBLIC
         FILE_SET HEADERS
         BASE_DIRS ${CMAKE_CURRENT_SOURCE_DIR}/include

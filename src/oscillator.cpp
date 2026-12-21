@@ -143,7 +143,7 @@ float Oscillator::calculateWaveform(float phase, WaveShapes shape, float pulse_w
     switch (shape)
     {
     case WaveShapes::Sine:
-        return 2 * sinf(TWO_PI * phase) - 1;
+        return sinf(TWO_PI * phase);
 
     case WaveShapes::Saw:
         return 2 * phase - 1;
@@ -154,6 +154,8 @@ float Oscillator::calculateWaveform(float phase, WaveShapes shape, float pulse_w
                    : 3 - 4 * phase;
 
     case WaveShapes::Pulse:
+        // When pulse width is 0 then it always evaluates to -1
+        // When pulse width is 1 then it always evaluates to 1
         return phase < pulse_width ? 1.0f : -1.0f;
 
     default:

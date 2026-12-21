@@ -31,8 +31,8 @@ namespace OSynth::Core::Support {
     inline float calc_peak(float * buffer, int n){
         float peak = buffer[0];
         for (int i = 1; i < n; i++){
-            if (peak < abs(buffer[n])){
-                peak = buffer[n];
+            if (peak < abs(buffer[i])){
+                peak = abs(buffer[i]);
             }
         }
         return peak;
