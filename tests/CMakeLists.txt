@@ -34,6 +34,7 @@ set(synthTestSources
     utils/SignalMetricTests.cpp
     
     osc/WaveformCharacterTests.cpp
+    osc/OscillatorPropertiesTests.cpp
     )
 add_executable(testSynthCore )#${synthTestSources})
 
